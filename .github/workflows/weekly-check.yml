@@ -1,0 +1,35 @@
+# Runs every Monday. The example company is fictional, so this job runs the
+# tests and does not fetch the example URLs.
+#
+# GitHub turns a scheduled workflow off after 60 days with no commit.
+# Once facts/ has real URLs, change the test step to `python3 scripts/verify.py`
+# and commit checks/ from this job. That commit keeps the schedule on.
+# A gone quote or an unreachable page fails the job, which is what makes
+# GitHub email the address on the repo.
+
+name: weekly-check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 16 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run verify.py tests
+        run: python3 -m unittest tests.test_verify
+      - name: Upload the test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: tests/
