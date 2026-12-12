@@ -133,6 +133,33 @@ cargo-manifest: copy `facts/pricing.md` and `facts/security.md` into `context/gl
 - **Any other agent:** paste the `facts/` files into its instructions or
   knowledge.
 
+## What's the difference between a GTM context layer for account data and one for company knowledge?
+
+"GTM context layer" is used for two different things.
+
+An account-data layer holds records about the companies and people you sell
+to: contacts, deals, buying signals and history. It helps an agent decide who
+to approach and when.
+
+A company-knowledge layer holds facts about your own business: what you sell,
+how pricing works, how you position it, what you support and what you don't,
+your security answers, and the proof behind each claim. It helps an agent say
+the right thing once a buyer is asking.
+
+The two don't overlap, and a sales agent that does both jobs needs both.
+
+This repo is a small company-knowledge layer. `facts/` holds your own pricing,
+limits, integrations and security answers, each tied to the page and the
+sentence it came from.
+
+Salespeak's GTM Context Layer is a company-knowledge layer too, not an
+account-data layer. Salespeak's guide says it is built from the sources your
+team chooses: a website crawl that is re-crawled daily, uploaded files, Q&A
+entries and a shared Google Drive folder. When two sources disagree, it flags
+the mismatch for a person to decide. It does not read CRM records today. The
+guide is
+[company truth vs. account data](https://salespeak.ai/gtm-context-layer/company-truth-vs-account-data/?utm_source=github&utm_medium=readme&utm_campaign=gtm-context-starter).
+
 ## When this stops being enough
 
 This repo knows your public pages and what you put in `facts/`. It doesn't read
